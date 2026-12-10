@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>김예진 | Yejin Kim</title>
+<meta name="description" content="노동법·사회보장법·인공지능법 연구자 김예진의 개인 홈페이지. 논문, 경력, 강의, 학술활동." />
+<meta property="og:title" content="김예진 | Yejin Kim" />
+<meta property="og:description" content="노동법 · 사회보장법 · 인공지능법" />
+<meta property="og:type" content="profile" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+<style>
+/* BMW 톤: 흰 캔버스 + 다크 밴드(#1a2129) 대비, BMW 블루 포인트, 0px 직각, 그림자 없음, 볼드700 헤딩 + 라이트300 본문 */
+:root{
+  --canvas:#ffffff; --soft:#f7f7f7; --card:#fafafa;
+  --ink:#262626; --body:#3c3c3c; --muted:#6b6b6b; --line:#e6e6e6;
+  --blue:#305d8f; --blue-active:#214368;
+  --dark:#1a2129; --dark-elev:#262e38;
+  --sans:'Inter','Pretendard Variable',Pretendard,system-ui,-apple-system,sans-serif;
+  --wrap:1200px; --nav:66px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;--s16:64px;--s20:80px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 24px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.001ms !important}}
+body{margin:0;background:var(--canvas);color:var(--body);
+  font-family:var(--sans);font-size:16px;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);font-weight:700;letter-spacing:0;margin:0;line-height:1.1}
+
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-active);text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--s8)}
+@media (max-width:640px){.wrap{padding:0 var(--s4)}}
+.eyebrow{display:block;font-size:.76rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:var(--s4)}
+.tnum{font-variant-numeric:tabular-nums}
+
+/* 다크 밴드 — 색면 대비로 깊이 */
+.band-dark{background:var(--dark);border-top:none;
+  --ink:#ffffff;--body:#bbbbbb;--muted:#9aa3ad;--line:rgba(255,255,255,.16);--blue:#7ba3cf}
+
+/* 헤더 */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(160%) blur(8px);border-bottom:1px solid var(--line)}
+.header-inner{height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:var(--s6)}
+.brand{font-weight:700;color:var(--ink);font-size:1rem;letter-spacing:.2px}
+.header-right{display:flex;align-items:center;gap:var(--s8)}
+.site-nav ul{display:flex;gap:var(--s8);list-style:none;margin:0;padding:0}
+.site-nav a{font-size:.87rem;font-weight:400;letter-spacing:.3px;color:var(--muted);text-decoration:none}
+.site-nav a:hover,.site-nav a[aria-current="true"]{color:var(--ink);text-decoration:none}
+.site-nav a[aria-current="true"]{box-shadow:inset 0 -2px 0 var(--blue)}
+@media (max-width:860px){.site-nav{display:none}}
+.lang-switch{font-size:.78rem;font-weight:700;letter-spacing:.5px;background:none;border:1px solid var(--line);
+  border-radius:0;color:var(--ink);padding:7px 14px;cursor:pointer;transition:.15s}
+.lang-switch:hover{border-color:var(--ink)}
+
+/* 섹션 */
+.section{padding-block:var(--s20);border-top:1px solid var(--line)}
+.section.band-dark{border-top:none}
+@media (max-width:640px){.section{padding-block:var(--s16)}}
+.section-head{margin-bottom:var(--s10)}
+.section-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.1}
+
+
+/* 히어로 (다크 밴드) */
+.hero{padding-block:var(--s20) var(--s20);border-top:none}
+@media (max-width:640px){.hero{padding-block:var(--s16) var(--s16)}}
+.hero-name{font-size:clamp(2.8rem,8vw,4.7rem);font-weight:700;line-height:1.04;letter-spacing:-.01em;color:var(--ink)}
+.hero-name .hanja{font-size:.26em;font-weight:300;color:var(--muted);letter-spacing:.02em;margin-left:.5em}
+
+.hero-role{margin:var(--s6) 0 0;color:var(--body);font-size:1.2rem;font-weight:300;line-height:1.5;max-width:56ch;text-wrap:pretty}
+.hero-links{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s10)}
+
+.btn{font-size:.85rem;font-weight:700;letter-spacing:.5px;padding:14px 26px;border:1px solid var(--line);
+  border-radius:0;background:transparent;color:var(--ink);text-decoration:none;transition:.16s;display:inline-flex;align-items:center}
+.btn:hover{border-color:var(--ink);text-decoration:none}
+.band-dark .btn{border-color:rgba(255,255,255,.5);color:#fff}
+.band-dark .btn:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.btn--primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn--primary:hover{background:var(--blue-active);border-color:var(--blue-active);color:#fff}
+.band-dark .btn--primary{color:#fff}
+
+.prose{color:var(--body);font-size:1.18rem;font-weight:300;line-height:1.7;max-width:66ch}
+
+/* 논문 연표 */
+.filters{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s10)}
+.chip{font-size:.8rem;font-weight:700;letter-spacing:.4px;padding:9px 18px;border:1px solid var(--line);
+  border-radius:0;background:transparent;color:var(--muted);cursor:pointer;font-family:var(--sans);transition:.15s}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:#fff}
+.pub-year-block{display:grid;grid-template-columns:120px 1fr;gap:0 var(--s10);
+  border-top:1px solid var(--line);padding-top:var(--s6)}
+.pub-year-block:first-child{border-top:none;padding-top:0}
+.pub-year{position:sticky;top:calc(var(--nav) + 20px);align-self:start;font-size:1.9rem;font-weight:700;
+  color:var(--ink);padding-bottom:var(--s8);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+@media (max-width:860px){.pub-year-block{grid-template-columns:1fr}.pub-year{position:static;padding-bottom:var(--s3)}}
+.pub-list{list-style:none;margin:0;padding:0 0 var(--s4)}
+.pub{padding:var(--s4) 0;border-bottom:1px solid var(--line)}
+.pub:last-child{border-bottom:none}
+.pub-head{display:flex;align-items:baseline;gap:var(--s4)}
+.pub-title{flex:1;font-size:1.12rem;font-weight:700;line-height:1.4;margin:0 0 3px;color:var(--ink)}
+.pub-title .t-main{display:block}
+.pub-title .t-sub{display:block;font-size:.86em;font-weight:300;color:var(--muted);margin-top:4px}
+.pub-title-link{color:var(--ink);text-decoration:none}
+.pub-title-link:hover{color:var(--blue)}
+.pub-title-link:hover .t-main{text-decoration:underline;text-underline-offset:3px}
+.pub-meta{margin:0;font-size:.9rem;font-weight:400;color:var(--muted)}
+.pub-link{flex-shrink:0;white-space:nowrap;font-size:.66rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;background:transparent;border:1px solid var(--line);border-radius:0;padding:5px 10px;transition:.15s}
+.pub-link:hover{background:var(--blue);border-color:var(--blue);color:#fff;text-decoration:none}
+.status{flex-shrink:0;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;font-size:.68rem;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.status::before{content:"";width:7px;height:7px;background:var(--blue)}
+.pub-expand{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:var(--blue);cursor:pointer;margin-left:12px;transition:.15s}
+.pub-expand:hover{color:var(--blue-active)}
+.pub.open .pub-expand .arrow{transform:rotate(180deg)}
+.pub-expand .arrow{display:inline-block;transition:transform .3s ease}
+.pub-abstract{max-height:0;overflow:hidden;transition:max-height .45s ease,opacity .3s ease;opacity:0}
+.pub.open .pub-abstract{max-height:2000px;opacity:1}
+.pub-abstract-text{padding:var(--s4) var(--s6);font-size:.98rem;font-weight:400;color:var(--body);line-height:1.8;
+  background:#edf3fb;margin-top:var(--s4)}
+
+/* 이력 */
+.cv-block + .cv-block{margin-top:var(--s12)}
+.entry{display:grid;grid-template-columns:180px 1fr;gap:0 var(--s10);padding-block:var(--s3);border-bottom:1px solid var(--line)}
+.entry:last-child{border-bottom:none}
+@media (max-width:860px){.entry{grid-template-columns:1fr;gap:var(--s1)}}
+.entry-when{color:var(--muted);font-size:.88rem;font-weight:400;padding-top:4px;font-variant-numeric:tabular-nums}
+.entry-what{font-weight:700;color:var(--ink);font-size:1.0rem}
+.entry-where{color:var(--muted);font-size:.95rem;font-weight:300}
+.entry-note{color:var(--muted);font-size:.9rem;font-weight:300;margin-top:var(--s1)}
+
+/* 연락처 */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--s10)}
+.contact-item span:last-child{color:var(--body);font-weight:300;font-size:1.02rem}
+
+.site-footer{background:var(--soft);padding-block:var(--s8) var(--s16);font-size:.84rem;color:var(--muted);border-top:none}
+.site-footer .wrap{display:flex;justify-content:space-between;width:100%;gap:var(--s4);flex-wrap:wrap}
+
+/* 연구 지도 (별자리) */
+.constellation-canvas{margin-top:var(--s4);overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.const-svg{width:100%;height:auto;display:block;overflow:visible}
+@media (max-width:760px){.const-svg{min-width:900px}}
+.const-legend{display:flex;gap:var(--s6);flex-wrap:wrap;margin-top:var(--s6);font-size:.8rem;color:var(--muted)}
+.const-legend span{display:inline-flex;align-items:center;gap:7px}
+.const-legend i{width:9px;height:9px;border-radius:999px;display:inline-block}
+.const-svg .star-label{font-family:var(--sans);font-size:15px;text-anchor:middle;letter-spacing:.2px}
+.const-svg .star-label.pub{fill:#e8eef6;font-weight:500}
+.const-svg .star-label.future{fill:#8793a3;font-weight:300}
+.const-svg .star.pub{cursor:pointer}
+.const-svg .star.pub:focus{outline:none}
+.const-svg .star-core{transition:fill .2s}
+.const-svg .star-core.hub{fill:#eaf2fc}
+.const-svg .star.pub:hover .star-core,.const-svg .star.pub:focus .star-core{fill:#ffffff}
+.const-svg .star.pub:hover .star-label,.const-svg .star.pub:focus .star-label{fill:#ffffff}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:.95}}
+.const-svg .star-glow{animation:twinkle 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.const-svg .star-glow{animation:none;opacity:.6}}
+@keyframes pubflash{0%{background:#d4e6fb}25%{background:#eff6fd}50%{background:#d4e6fb}100%{background:transparent}}
+.pub.flash{animation:pubflash 1.8s ease}
+@keyframes drift1{0%,100%{transform:translate(0,0)}33%{transform:translate(5px,-6px)}66%{transform:translate(-4px,4px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}33%{transform:translate(-6px,4px)}66%{transform:translate(4px,6px)}}
+.const-svg .star{will-change:transform}
+@media (prefers-reduced-motion:reduce){.const-svg .star{animation:none!important}}
+@keyframes shoot{0%,89%{opacity:0;transform:translate(0,0)}90%{opacity:0;transform:translate(0,0)}92%{opacity:.95;transform:translate(14px,8px)}99%{opacity:.95;transform:translate(236px,132px)}100%{opacity:0;transform:translate(250px,140px)}}
+.const-svg .shoot{opacity:0}
+.const-svg .shoot-a{animation:shoot 8s linear infinite;animation-delay:3s}
+.const-svg .shoot-b{animation:shoot 13s linear infinite;animation-delay:9s}
+@media (prefers-reduced-motion:reduce){.const-svg .shoot{display:none}}
+.skyfield{position:relative;background:var(--dark)}
+.skyfield > section{position:relative;z-index:1;background:transparent}
+.sky{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.sky .spark{position:absolute;opacity:0;background:radial-gradient(circle,rgba(255,255,255,.95) 0.5px,transparent 2.4px)}
+.sky .spark::before{content:"";position:absolute;left:50%;top:50%;width:100%;height:1.1px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,#e9f1fc 50%,transparent)}
+.sky .spark::after{content:"";position:absolute;left:50%;top:50%;width:1.1px;height:100%;transform:translate(-50%,-50%);background:linear-gradient(0deg,transparent,#e9f1fc 50%,transparent)}
+@keyframes sparkle{0%,100%{opacity:.18;transform:scale(.6)}50%{opacity:.95;transform:scale(1)}}
+@keyframes twop{0%,100%{opacity:.12}50%{opacity:.8}}
+@keyframes drop{0%{top:-5%}100%{top:105%}}
+@keyframes climb{0%{top:105%}100%{top:-5%}}
+.sky .tw{animation:sparkle ease-in-out infinite}
+.sky .fall{animation:twop ease-in-out infinite, drop linear infinite}
+.sky .rise{animation:twop ease-in-out infinite, climb linear infinite}
+.sky .shootp{width:3px;height:3px;border-radius:999px;background:#fff;box-shadow:0 0 9px 2px rgba(255,255,255,.9);opacity:0}
+.sky .shootp::before{content:"";position:absolute;right:1px;top:50%;width:110px;height:2px;background:linear-gradient(90deg,transparent,rgba(190,214,255,.25) 45%,#ffffff);transform-origin:right center;transform:rotate(var(--ang,32deg))}
+@keyframes spshoot{0%,68%{opacity:0;transform:translate(0,0)}72%{opacity:1;transform:translate(calc(var(--dx,230px)*0.05),calc(var(--dy,150px)*0.05))}95%{opacity:1;transform:translate(var(--dx,230px),var(--dy,150px))}100%{opacity:0;transform:translate(calc(var(--dx,230px)*1.08),calc(var(--dy,150px)*1.08))}}
+.sky .shootp{animation:spshoot linear infinite}
+@media (prefers-reduced-motion:reduce){.sky .tw,.sky .fall,.sky .rise,.sky .shootp{animation:none}.sky .tw{opacity:.7}.sky .fall,.sky .rise{opacity:.4}.sky .shootp{display:none}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <span class="brand" id="brand"></span>
+    <div class="header-right">
+      <nav class="site-nav" aria-label="Sections"><ul id="nav"></ul></nav>
+      <button class="lang-switch" id="langSwitch" type="button">ENG</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="skyfield"><div class="sky" aria-hidden="true"></div>
+  <section class="hero band-dark">
+    <div class="wrap">
+      <h1 class="hero-name" id="heroName"></h1>
+      <p class="hero-role" id="heroRole"></p>
+      <div class="hero-links" id="heroLinks"></div>
+    </div>
+  </section>
+
+  <section class="section band-dark" id="research">
+    <div class="wrap">
+      <div class="section-head"><h2 id="h-research"></h2></div>
+      <p class="prose" id="researchAreas"></p>
+    </div>
+  </section>
+
+  <section class="section band-dark" id="constellation" style="padding-top:var(--s6)">
+    <div class="wrap">
+      <div id="constellation-canvas" class="constellation-canvas"></div>
+      <div class="const-legend" id="constellation-legend"></div>
+    </div>
+  </section>
+  </div>
+
+  <section class="section" id="publications">
+    <div class="wrap">
+      <div class="section-head"><h2 id="h-publications"></h2></div>
+      <div class="filters" id="filters" role="group"></div>
+      <div id="ledger"></div>
+    </div>
+  </section>
+
+  <section class="section band-soft" id="cv">
+    <div class="wrap">
+      <div class="section-head"><h2 id="h-cv"></h2></div>
+      <div id="cvBlocks"></div>
+    </div>
+  </section>
+
+  <section class="section band-dark" id="contact">
+    <div class="wrap">
+      <div class="section-head"><h2 id="h-contact"></h2></div>
+      <div class="contact-grid" id="contactGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap header-inner" style="justify-content:space-between;width:100%;max-width:var(--wrap)">
+    <span id="footerName"></span>
+    <span class="tnum" id="footerUpdated"></span>
+  </div>
+</footer>
+
+<script>
+/* 이 데이터는 cv-data.json에서 자동 생성됩니다. 직접 고치지 마세요.
+   내용을 바꾸려면 cv-data.json을 고치고 node build_site.js를 다시 실행하세요. */
+const D = {
+  "header": {
+    "name": { "ko": "김예진", "en": "Yejin KIM" },
+    "hanja": "金睿眞",
+    "_check_hanja": "국문 이력서는 金睿眞, 영문 이력서는 金譽眞으로 되어 있었습니다. 睿로 통일했습니다.",
+    "title": {
+      "ko": "법학박사 · 변호사 · 서울대학교 법학연구소 책임연구원",
+      "en": "Ph.D. in Law; Attorney-at-Law; Chief Researcher, Law Research Institute, Seoul National University"
+    },
+    "address": {
+      "ko": "서울특별시 관악구 관악로 1 서울대학교 17동 310호 (08826)",
+      "en": "Room 310, Bldg. 17, 1 Gwanak-ro, Gwanak-gu, Seoul 08826, Republic of Korea"
+    },
+    "email": "yj.kim09@snu.ac.kr / ai.yj.kim09@gmail.com",
+    "emailPrimary": "ai.yj.kim09@gmail.com"
+  },
+  "displayName": { "ko": "김예진", "en": "Yejin Kim" },
+  "researchAreas": {
+    "ko": "노동법, 사회보장법, 인공지능법, AI 복지, 개인정보, 알고리즘 관리, 산업안전보건, 장애인의 권리",
+    "en": "Labour Law; Social Security Law; Artificial Intelligence Law; AI in Social Welfare; Personal Data Protection; Algorithmic Management; Occupational Safety and Health; Rights of Persons with Disabilities"
+  },
+  "work": [
+    { "org": { "ko": "서울대학교 법학연구소", "en": "Seoul National University, Law Research Institute" }, "place": { "ko": "서울", "en": "Seoul, Korea" }, "roles": [ { "title": { "ko": "책임연구원 (2026년 한국연구재단 인문사회학술연구교수 A유형)", "en": "Senior Researcher (2026 NRF Humanities and Social Sciences Research Professor, Type A)" }, "period": { "ko": "2026. 7. – 현재", "en": "July 2026 – Present" } } ] },
+    { "org": { "ko": "서울대학교 법학전문대학원 정책기획단", "en": "Seoul National University, School of Law, Office of Policy and Planning" }, "place": { "ko": "서울", "en": "Seoul, Korea" }, "roles": [ { "title": { "ko": "변호사 (선임펠로우)", "en": "Attorney-at-Law (Senior Fellow)" }, "period": { "ko": "2023. 5. – 2026. 6.", "en": "May 2023 – June 2026" } } ] },
+    { "org": { "ko": "법무법인 신세계로", "en": "Shinsegaelaw Lawfirm" }, "place": { "ko": "서울", "en": "Seoul, Korea" }, "roles": [ { "title": { "ko": "변호사", "en": "Attorney-at-Law" }, "period": { "ko": "2021. 11. – 2023. 4.", "en": "November 2021 – April 2023" } } ] },
+    { "org": { "ko": "주식회사 신세계푸드 법무팀", "en": "Shinsegae Food Co., Ltd., Legal Team" }, "place": { "ko": "서울", "en": "Seoul, Korea" }, "roles": [ { "title": { "ko": "사내변호사 (부장)", "en": "In-house Counsel (General Manager)" }, "period": { "ko": "2018. 4. – 2021. 10.", "en": "April 2018 – October 2021" } } ] },
+    { "org": { "ko": "2018 평창 동계올림픽대회 및 동계패럴림픽대회 조직위원회 법무담당관실", "en": "PyeongChang 2018 Olympic and Paralympic Winter Games Organizing Committee, Office of Legal Affairs" }, "place": { "ko": "강원", "en": "Gangwon, Korea" }, "roles": [ { "title": { "ko": "사내변호사", "en": "In-house Counsel" }, "period": { "ko": "2017. 4. – 2018. 3.", "en": "April 2017 – March 2018" } } ] },
+    { "org": { "ko": "이랜드그룹", "en": "E-Land Group" }, "place": { "ko": "서울", "en": "Seoul, Korea" }, "roles": [ { "title": { "ko": "법무팀장 (이랜드파크)", "en": "Head of Legal, E-Land Park" }, "period": { "ko": "2015. 12. – 2017. 3.", "en": "December 2015 – March 2017" } }, { "title": { "ko": "사내변호사 (이랜드월드 · 이랜드리테일 · 이랜드파크)", "en": "In-house Counsel (E-Land World, E-Land Retail, E-Land Park)" }, "period": { "ko": "2013. 4. – 2015. 11.", "en": "April 2013 – November 2015" } } ] }
+  ],
+  "education": [
+    { "org": { "ko": "서울대학교 대학원 법학과", "en": "Seoul National University, Graduate School of Law" }, "place": { "ko": "서울", "en": "Seoul, Korea" }, "degree": { "ko": "법학박사 (Ph.D.)", "en": "Doctor of Philosophy (Ph.D.) in Law" }, "period": { "ko": "2020. 3. – 2024. 8.", "en": "March 2020 – August 2024" }, "note": { "ko": "학위논문: 「인공지능 시대의 노동과 법적 규율 — 알고리즘 관리의 투명성과 참여성을 중심으로」 (2024)", "en": "Dissertation: Labour and Legal Regulation in the Era of Artificial Intelligence: Focusing on Transparency and Participation in Algorithmic Management (2024, in Korean)" } },
+    { "org": { "ko": "성균관대학교 법학전문대학원", "en": "Sungkyunkwan University, Law School" }, "place": { "ko": "서울", "en": "Seoul, Korea" }, "degree": { "ko": "법학전문석사 (J.D.)", "en": "Juris Doctor (J.D.)" }, "period": { "ko": "2010. 3. – 2013. 2.", "en": "March 2010 – February 2013" } },
+    { "org": { "ko": "연세대학교 영어영문학과", "en": "Yonsei University, Department of English Language and Literature" }, "place": { "ko": "서울", "en": "Seoul, Korea" }, "degree": { "ko": "문학사 (B.A.)", "en": "Bachelor of Arts (B.A.)" }, "period": { "ko": "2005. 3. – 2010. 2.", "en": "March 2005 – February 2010" } }
+  ],
+  "admission": [ { "title": { "ko": "변호사 자격 취득 (대한민국)", "en": "Admitted to the Korean Bar" }, "period": { "ko": "2013", "en": "2013" } } ],
+  "teaching": [
+    { "org": { "ko": "서울대학교", "en": "Seoul National University" }, "roles": [ { "title": { "ko": "강사, 노동법기본연구(인공지능과 노동법)", "en": "Lecturer, Principles of Labor Law (Artificial Intelligence and Labor Law)" }, "period": { "ko": "2026. 9. – 현재", "en": "September 2026 – Present" } } ] },
+    { "org": { "ko": "인제대학교", "en": "Inje University" }, "roles": [ { "title": { "ko": "강사, 노동법 I · II", "en": "Lecturer, Labor Law I & II" }, "period": { "ko": "2026. 3. – 현재", "en": "March 2026 – Present" } } ] }
+  ],
+  "presentations": [
+    { "title": { "ko": "The Missing Deployer: Employer Obligations under South Korea's AI Basic Act in Comparative Perspective", "en": "The Missing Deployer: Employer Obligations under South Korea's AI Basic Act in Comparative Perspective" }, "venue": { "ko": "Asian Society of Labour Law 2026 Conference, in English", "en": "Asian Society of Labour Law 2026 Conference, in English" }, "date": { "ko": "2026. 11. 13.–14.", "en": "13–14 November 2026" } },
+    { "title": { "ko": "Korea's Legal Response to the Use of AI in the World of Work", "en": "Korea's Legal Response to the Use of AI in the World of Work" }, "venue": { "ko": "제12회 한-EU 시민사회 포럼 & 워크숍 (12th Korea–EU Civil Society Forum & Workshop), in English", "en": "12th Korea–EU Civil Society Forum & Workshop, in English" }, "date": { "ko": "2026. 9. 29.", "en": "29 September 2026" } },
+    { "title": { "ko": "Investors & Human Rights in AI", "en": "Investors & Human Rights in AI" }, "venue": { "ko": "‘AI as Value Creator or Value Risk?’ Roundtable (Reframe Venture · UN B-Tech 주관), in English", "en": "‘AI as Value Creator or Value Risk?’ Roundtable (Reframe Venture · UN B-Tech), in English" }, "date": { "ko": "2026. 4. 20.", "en": "20 April 2026" } }
+  ],
+  "memberships": [
+    { "title": { "ko": "한국고용노사관계학회 이사", "en": "Member of the Board of Directors, Korean Labor and Employment Relations Association" }, "period": { "ko": "2026. 7. – 현재", "en": "July 2026 – Present" } },
+    { "title": { "ko": "서울대학교 노동법연구회 국제이사", "en": "Director of International Affairs, Seoul National University Society of Labour Law" }, "period": { "ko": "2026. 2. – 현재", "en": "February 2026 – Present" } },
+    { "title": { "ko": "한국디지털사회복지학회 디지털복지국가분과 위원", "en": "Member, Digital Welfare State Subcommittee, Korean Digital Social Welfare Association" }, "period": { "ko": "2026. 1. – 현재", "en": "January 2026 – Present" } },
+    { "title": { "ko": "한국고용노사관계학회 총무간사", "en": "General Affairs Secretary, Korean Labor and Employment Relations Association" }, "period": { "ko": "2025. 7. – 2026. 6.", "en": "July 2025 – June 2026" } },
+    { "title": { "ko": "서울대학교 사회보장법연구회 국제간사", "en": "Coordinator of International Affairs, Seoul National University Society of Social Security Law" }, "period": { "ko": "2025. 2. – 현재", "en": "February 2025 – Present" } },
+    { "title": { "ko": "한국인공지능법학회 회원", "en": "Member, Korean Association for Artificial Intelligence and Law" }, "_check_period": "국문 원본 2025. 1. / 영문 원본 Oct. 2024. 국문 기준으로 통일했습니다.", "period": { "ko": "2025. 1. – 현재", "en": "January 2025 – Present" } },
+    { "title": { "ko": "서울대학교 노동법연구회 회원", "en": "General Member, Seoul National University Society of Labour Law" }, "period": { "ko": "2020. 3. – 현재", "en": "March 2020 – Present" } }
+  ],
+  "languages": { "ko": "한국어, 영어, 일본어", "en": "Korean (native); English; Japanese" },
+  "labels": {
+    "researchAreas": { "ko": "연구 분야", "en": "Research Areas" },
+    "work": { "ko": "경력 사항", "en": "Work Experience" },
+    "education": { "ko": "학력 사항", "en": "Education" },
+    "admission": { "ko": "자격", "en": "Bar Admission" },
+    "teaching": { "ko": "강의 경력", "en": "Teaching Experience" },
+    "presentations": { "ko": "주요 발표", "en": "Selected Presentations" },
+    "publications": { "ko": "연구 실적", "en": "Publications" },
+    "dissertation": { "ko": "학위논문", "en": "Doctoral Dissertation" },
+    "articles": { "ko": "학술논문", "en": "Journal Articles" },
+    "reports": { "ko": "연구보고서", "en": "Research Reports" },
+    "caseNotes": { "ko": "판례평석", "en": "Case Notes" },
+    "contributions": { "ko": "기고", "en": "Contributions" },
+    "memberships": { "ko": "학술 활동", "en": "Professional Memberships and Activities" },
+    "languages": { "ko": "언어", "en": "Languages" },
+    "updated": { "ko": "최종 수정", "en": "Updated" },
+    "contact": { "ko": "연락처", "en": "Contact" },
+    "status_published": { "ko": "게재", "en": "Published" },
+    "status_forthcoming": { "ko": "발간 예정", "en": "Forthcoming" },
+    "all": { "ko": "전체", "en": "All" },
+    "link_hint": { "ko": "원문 보기", "en": "Full text" },
+    "main": { "ko": "메인", "en": "Main" }
+  },
+  "updated": { "ko": "2026. 11. 20.", "en": "20 November 2026" },
+  "publications": [
+    { "type": "article", "year": 2026, "status": "published", "title": { "ko": "「전자 노동감시의 금지 영역 설정에 관한 비교법적 연구」", "en": "A Comparative Legal Study on Setting Prohibited Areas of Electronic Labor Surveillance" }, "venue": { "ko": "노동법연구 제61호", "en": "Seoul National University Labour Law Review, No. 61" }, "date": { "ko": "2026. 9.", "en": "2026, in Korean" }, "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003386684", "abstract": { "ko": "인공지능 기술과 결합한 전자적 노동감시는 업무의 실시간 관찰을 넘어 감정과 내심의 추론에까지 확장되고 있다. 그러나 우리나라의 법과 판례는 금지되는 노동감시의 영역에 대하여 명확한 기준을 제시하지 않고 있다. 개인정보 보호법･정보통신망법･통신비밀보호법･근로자참여법은 동의, 특정 행위의 처벌, 절차적 협의를 규정할 뿐, 근로관계에서 감시가 허용되지 아니하는 영역 자체를 설정하지 않으며, 판례 역시 개별 사건에서 이들 일반법의 위반 여부를 판단하는 데 그치고 있다. 더욱이 근로관계의 권력 불균형 아래에서 근로자의 동의는 실질적 자발성을 담보하지 못하고, 노사협의회의 협의는 실효적 제재수단을 결여하며, 이익형량은 자의적 판단의 위험을 수반한다. 본 논문은 어떠한 사유로도 정당화 될 수 없는 전자적 노동감시의 영역을 비교법적으로 도출하는 것을 목적으로 한다. 이를 위하여 ILO의 제193호 협약 초안, EU 인공지능법과 EU 플랫폼 노동 지침, 미국 연방(S. 4831), 워싱턴주(H.B. 1672)･뉴저지주(S. 4075)･캘리포니아주(A.B. 1331)의 법안을 목적･정보･장소･시간･방식(기술)의 다섯 영역에서 비교 분석하였다. 비교 결과 (i) 근무 외 시간의 감시, (ii) 화장실･탈의실･수유실 등 사적 공간의 감시, (iii) 노동조합 활동 관련 감시, (iv) 감정･심리상태의 추론에 대해서는 검토 대상 법제 대부분이 금지규정을 두거나 제안하고 있어 보편적 최소기준이 존재함을 확인하였다. 다만 EU 인공지능법상 감정 추론의 금지에는 예외가 수반된다. 거부권 부여나 특정 데이터만을 근거로 한 평가와 불이익 조치 금지와 같은 중간 수준의 규율도 존재하여, 금지의 수위를 단계적으로 구성할 수 있음을 확인하였다. 이를 토대로 본 논문은 다음과 같이 제안한다. 첫째, 근무 외 시간, 사적 공간, 노동조합 활동에 관한 정보의 수집 등은 절대적으로 금지되어야 한다. 둘째, 감정･내심 상태에 대한 추론은 원칙적으로 금지하되, 예외사유를 엄격히 한정하고 수집된 정보의 평가 목적 전용을 금지하여야 한다. 셋째, 정보의 이용 단계에 대한 규율을 병행하고, 인공지능 기반 감시에 대하여서는 별도의 규율을 두는 것이 바람직하다. 끝으로, 법제화에 앞서 가이드라인에 절대적 금지 영역을 우선 반영하는 방안도 고려할 수 있다.", "en": "Electronic labour surveillance combined with artificial intelligence is expanding beyond real-time observation of work to the inference of emotions and inner states. Korean statutes and case law, however, offer no clear criteria for the areas in which labour surveillance is prohibited. The Personal Information Protection Act, the Network Act, the Protection of Communications Secrets Act, and the Worker Participation Act regulate only consent, the punishment of particular acts, and procedural consultation; they do not set out the areas in which surveillance is itself impermissible in the employment relationship, and the courts have likewise gone no further than assessing, case by case, whether these general statutes were breached. Furthermore, under the power imbalance of the employment relationship a worker's consent cannot guarantee genuine voluntariness, consultation through the labour–management council lacks effective sanctions, and the balancing of interests carries the risk of arbitrary judgment. This article aims to derive, through comparative law, the areas of electronic labour surveillance that cannot be justified on any ground. To that end it comparatively analyses the ILO draft Convention No. 193, the EU AI Act and the EU Platform Work Directive, and the U.S. federal bill (S. 4831) and the bills of Washington (H.B. 1672), New Jersey (S. 4075), and California (A.B. 1331) across five dimensions: purpose, information, place, time, and method (technology). The comparison confirms a universal minimum standard with respect to (i) surveillance outside working hours, (ii) surveillance of private spaces such as restrooms, changing rooms, and lactation rooms, (iii) surveillance related to trade-union activities, and (iv) the inference of emotional and psychological states, as most of the regimes examined impose or propose prohibitions—though the EU AI Act's ban on emotion inference is subject to exceptions. Intermediate-level regulation, such as granting a right to object or prohibiting evaluation and adverse measures based solely on specific data, also exists, confirming that the level of prohibition can be structured in stages. On this basis the article proposes the following. First, the collection of information concerning off-duty time, private spaces, and trade-union activities should be absolutely prohibited. Second, inference of emotional and inner states should be prohibited in principle, with exceptional grounds strictly limited and any diversion of collected information for evaluation prohibited. Third, regulation of the information-use stage should proceed in parallel, and separate rules should be established for AI-based surveillance. Finally, reflecting the areas of absolute prohibition in guidelines prior to legislation may also be considered." }, "linkLabel": "KCI" },
+    { "type": "article", "year": 2026, "status": "published", "title": { "ko": "「인공지능에 의한 사회적 평점의 요건과 사례 — EU 인공지능법과 한국 인공지능기본법의 비교」", "en": "Requirements and Cases of Social Scoring by Artificial Intelligence: Comparing the EU AI Act and the Korean AI Framework Act" }, "venue": { "ko": "법조 통권 제776호", "en": "Bupjo (Korean Lawyers Association Journal), No. 776" }, "date": { "ko": "2026. 4.", "en": "2026, in Korean" }, "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003336005", "abstract": { "ko": "본 논문은 EU 인공지능법 상 ‘금지되는 인공지능 관행’으로 규정된 ‘사회적 평점(Social Scoring)’의 정의, 성립 요건 및 사례를 분석하였다. 인공지능에 의한 사회적 평점은 과도한 데이터 수집과 자동화된 추론을 통해 인간의 존엄성, 차별금지권, 사생활 보호권 등 헌법상 기본권을 침해하고 감시사회를 초래할 수 있다. AMAS 알고리즘과 SCHUFA 알고리즘 사례는 사회적 평점이 개인에게 미칠 수 있는 문제점을 보여준다. 이에 대응하여 EU 인공지능법은 사회적 평점의 요건을 규정한다. 자연인 또는 집단의 사회적 행동이나 성격적 특성 등을 기반으로 평가·분류 시 수집된 데이터의 본래 맥락과 무관한 사회적 맥락에서 불이익을 주거나 행동의 중대성에 비해 불균형한 대우를 유발하는 사회적 평점 관행은 원천적으로 금지된다. EU 인공지능법은 2026년 1월 시행된 한국의 ｢인공지능산업 육성 및 신뢰 기반 조성 등에 관한 법률｣에 중요한 시사점을 제공한다. 현행 국내 법제는 ‘고영향 인공지능’에 대한 규율에 집중할 뿐, 금지되는 인공지능 관행에 대해서는 침묵하고 있다. 사회적 평점과 같이 기본권을 심각하게 위협하는 관행과 관련한 사회적 합의를 도출할 필요가 있다. 이에 본 논문은 사회적 평점을 비롯한 금지되는 인공지능 관행 규정을 도입할 것을 제언한다. 구체적으로, 사회적 평점 인공지능의 수집 정보의 범위, 수집 맥락, 평가 대상과 평가 기준 확정, 인공지능기술의 예측·추론 능력에 대한 고려와 합법적 평가 관행과의 경계등이 검토되어야 한다. 규제대상의 범위 설정과 인공지능이 의사결정 기여도에 따른 규율 여부에 대한 검토 또한 요구된다. 인공지능 관계 법령은 산업 진흥을 넘어 ‘인간을 위한 기술’이라는 헌법적 가치를 수호하는 방향으로 나아가야 한다. 국민이 인공지능에 의해 침해되는 기본권과 금지되는 영역을 명확히 인지할 때 비로소 기술에 대한 진정한 신뢰가 형성될 수 있다. 사회적 평점에 대한 명시적인 금지 규정 마련은 한국의 인공지능 법제가 최소한의 윤리적·법적 안전장치로서 기능하게 하는 첫걸음이 될 것이다.", "en": "This study analyzes 'Social Scoring' practices classified as prohibited artificial intelligence practices under the European Union's Regulation (EU) 2024/1689(EU AI Act), with the aim of deriving legislative implications for South Korea. As AI technology becomes ubiquitous, AI-driven social scoring poses significant risks to fundamental rights—including human dignity, the right to non-discrimination, and privacy—by utilizing excessive data collection and automated inference used to evaluate individuals. This paper proposes the introduction of explicit regulations prohibiting social scoring within the Korean legal framework." }, "linkLabel": "KCI" },
+    { "type": "article", "year": 2026, "status": "published", "title": { "ko": "「인공지능과 산업안전보건 — 유럽의 대응과의 비교를 중심으로」", "en": "Artificial Intelligence and Occupational Safety and Health: A Comparative Analysis with European Regulatory Approaches" }, "venue": { "ko": "노동법연구 제60호", "en": "Seoul National University Labour Law Review, No. 60" }, "date": { "ko": "2026. 3.", "en": "2026, in Korean" }, "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003319453", "abstract": { "ko": "인공지능 기술의 발전 및 알고리즘 관리 시스템의 확산은 생산성 향상의 이면에 노동자에 대한 물리적, 정신적･정서적 위험뿐 아니라 디지털･데이터 기반 위험의 증가라는 새로운 차원의 산업안전보건 문제를 야기하고 있다. 그러나 현행 국내 법제는 이러한 기술 기반의 노동 환경 변화에 대응할 규율 체계가 부재한 실정이다. 이에 본 연구는 EU 산업안전보건 기본 지침, 인공지능법, 플랫폼 노동 지침, 기계류 규정 등 EU 법제를 비교법적으로 검토하여 국내 법제의 향후 입법적 개선 방향을 모색하였다. 연구 결과, 인공지능 시대 노동자를 산업안전보건적 측면에서 보호하기 위한 네 가지 방안을 제시한다. 첫째, 인공지능 등 신기술에 대한 노동영역에서 활용되고 있는 기술의 유형과 방식에 대한 실태조사 및 정의 마련이 필요하다. 둘째, 생체 데이터 기반 감정 인식 등 노동자의 기본권과 존엄성을 위협하는 인공지능 활용의 명시적 금지가 필요하다. 셋째, 노동영역 상 권력의 불균형이라는 특수성을 고려하여, 노동자의 정보 접근권 및 협의･참여 절차를 보장해야 한다. 또한 정기적인 산업안전보건 위험성/영향 평가가 진행되어야 한다. 넷째, 알고리즘 감시 등으로 인한 직무 스트레스 및 정신건강 장해를 예방할 수 있도록 심리사회적 보호 규정을 마련해야 한다. 결론적으로, 인공지능 기술 발전과 함께 노동자의 신체적･정신적 건강을 실질적으로 보호하기 위해서는 국내 노동 실태를 반영한 선제적인 법제도 정비가 요구된다.", "en": "The advancement of artificial intelligence technologies and the increase of use algorithmic management systems have given rise to a new dimension of occupational safety and health concerns. This study undertakes a comparative legal analysis of key EU legislative instruments — including the EU AI Act, the Platform Work Directive, the Framework Directive on Safety and Health at Work, and the Machinery Regulation — in order to explore directions for future legislative reform in Korea." }, "linkLabel": "KCI" },
+    { "type": "article", "year": 2025, "status": "published", "title": { "ko": "「장애인의 인공지능 접근성에 대한 소고」", "en": "A Study on the Accessibility of Artificial Intelligence for Persons with Disabilities" }, "venue": { "ko": "사회보장법연구 제14권 제1호", "en": "Seoul National University Social Security Law Review, Vol. 14, No. 1" }, "date": { "ko": "2025. 6.", "en": "2025, in Korean" }, "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003222649", "abstract": { "ko": "인공지능이 보조도구로써, 또는 다른 보조도구와 결합하여 활용됨으로써 장애인의 활동에 많은 진척을 가져왔다. 앞으로 인공지능 기술의 발전은 장애인의 삶에 더욱 혁신적인 변화를 가져다줄 것이라 믿어지고 있다. 그러나, 다양한 인공지능 서비스와 제품 그 자체에 장애인이 장애가 없는 이들과 동등하게 접근하고 활용할 수 있는지에 대해서는 아직 많은 검토가 있지 아니하였다. ChatGPT, 금융챗봇을 비롯한 다양한 인공지능 서비스와 제품에 장애인의 접근성이 제한된 사례가 확인되기도하였다. 본 논문은 인공지능 등 과학기술의 발전이 가속화되고 사회와 경제 영역에서 디지털화가 이루어지고 있는 현재 상황에서, 현행 법제가 인공지능에 대한 장애인의 접근성을 어디까지 보장하고 있는지에 대한 선제적 검토를 수행하고자 하였다. 유엔의 장애인권리협약은 인공지능에 대한 접근권을 해석상 보장하고 있으며, EU는 유럽접근성법과 인공지능법을 통해 접근권 보호를 법제화하고 있다. 특히 사적 영역에서의 접근성 의무부과와 상세한 접근성 표준 요건은 우리에게 시사점을 준다. 우리나라 관련 법제가 장애인의 기술 접근성에 대하여 명시하고 있기는 하나, 인공지능 기술과 서비스가 의무대상에 모두 포섭되는지에 대해선 불분명하다. 또한 의무 대상자가 한정적이고, 특히 민간 기업에 대해서는 노력 의무만을 부과하고 있다. 본 논문은 현재 우리나라의 원칙적, 선언적 수준의 접근권을 실질적인 권리로 실현하기 위해서 민간기업에까지 의무화, 디지털포용법 등 관련법의 접근성 적용 범위를 인공지능 시스템 전반으로 확대, 장애인등 이해관계자 참여를 통한 인공지능 접근성 표준 요건 정립을 제안한다. 또한 산재적으로 규율되고 있는 장애인 접근권의 체계화가 요구된다.", "en": "While AI has brought significant progress as an assistive tool for persons with disabilities, there has been limited review of whether persons with disabilities can equally access and use AI services and products themselves. This paper conducts a preemptive review of the extent to which current legislation guarantees accessibility of AI for persons with disabilities, proposing to expand accessibility obligations to private sectors and establish AI accessibility standards through stakeholder participation." }, "linkLabel": "KCI" },
+    { "type": "article", "year": 2025, "status": "published", "title": { "ko": "「EU의 인공지능법과 플랫폼 노동 지침상 알고리즘 관리의 규율」", "en": "Regulation of Algorithmic Management under the EU AI Act and the Platform Work Directive" }, "venue": { "ko": "노동법학 제93호", "en": "Journal of Labour Law, No. 93" }, "date": { "ko": "2025. 3.", "en": "2025, in Korean" }, "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003183313", "abstract": { "ko": "인공지능의 급속한 발전과 이로 인한 디지털 혁명의 진전으로 알고리즘 관리가 디지털 노동 플랫폼을 넘어 일반 직장으로 확대되고 있다. 본 연구는 인공지능 윤리로부터 도출된 투명성과 참여성 요건이 알고리즘 관리에 적절히 대응할 수 있는지를 EU의 GDPR, AI Act, 플랫폼 노동 지침, 스페인의 노동자헌장법, 독일의 종업원평의회법을 검토하였다. 우리나라의 노동조합법과 근로자참여법은 인공지능의 기업 내 도입 및 활용에 대한 근로자의 정보권과 참여를 보장하는 데 한계가 있으며, 앞으로 알고리즘 관리에 대한 노무제공자의 보호 및 참여 절차 통합적 기준을 마련할 필요가 있다.", "en": "With the advancement of AI technology and the progression of digital transformation, algorithmic management is expanding beyond digital labor platforms into traditional work environments. This study examines the adequacy of algorithmic management regulation through a comparative analysis of the EU AI Act and Platform Work Directive, focusing on transparency and participation requirements. The findings provide a foundational framework for establishing integrated regulatory standards for algorithmic management in South Korea." }, "linkLabel": "KCI" },
+    { "type": "article", "year": 2024, "status": "published", "title": { "ko": "「독일 종업원평의회법상 인공지능의 규율 — 독일 인공지능 조사위원회 최종보고서와 종업원평의회 현대화법을 중심으로」", "en": "Regulation of Artificial Intelligence under the German Works Constitution Act: Focusing on the Final Report of the German Study Commission on Artificial Intelligence and the Works Council Modernisation Act" }, "venue": { "ko": "노동법연구 제57호", "en": "Seoul National University Labour Law Review, No. 57" }, "date": { "ko": "2024. 9.", "en": "2024, in Korean" }, "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003122704", "abstract": { "ko": "본 논문은 인공지능(AI)의 도입 및 활용에 관한 독일 종업원평의회법상의 규율에 대해 검토한다. 독일은 인공지능 기술이 노동을 비롯한 다양한 사회 영역에 미칠 수 있는 변화를 인식하고, 이를 위해 장기적 관점에서 인공지능의 영향과 각 분야의 대응책을 검토하였다. 2021년 독일 인공지능-사회적 책임과 경제적, 사회적, 생태적 잠재력에 관한 조사위원회의 최종보고서는 기존의 종업원평의회법이 직장 내 인공지능 도입 및 활용에 적용되는 데 한계가 있음을 인정하고 종업원평의회법의 현대화를 제안하였다. 이에 따라 개정된 종업원평의회법은 직장 내 인공지능 도입 및 활용에 대한 종업원평의회의 권한을 강화하였다. 주요 개정 사항으로는 인공지능 도입 시 종업원평의회의 전문가 자문 권한의 확대, 인공지능 사용 계획에 대한 회사의 정보제공 의무와 협의권의 명시, 그리고 인공지능에 의한 인력선발 기본지침에 대한 공동결정권의 강화가 있다. 이는 인공지능 시대에 근로자의 권익 보호와 기술 혁신이라는 두 가지 목적 사이의 균형을 추구하는 시도로 평가된다. 그러나 본 연구는 법 개정의 한계점도 지적한다. 해당 법이 종업원평의회에만 적용된다는 점, 인공지능의 도입 및 활용에 대한 공동결정의 강화라는 독일 내 노동조합의 요구가 있다는 점, ChatGPT 관련 판결로부터 확인된 적용 대상 인공지능 정의의 부재가 확인되었다는 점 등이 주요 한계로 분석된다. 이러한 한계에도 불구하고, 독일의 사례는 직장 내 인공지능 도입에 있어 노동자 참여의 필요성을 보여주며, 전문가 지원과 공동결정 절차 등을 통해 노동자의 실질적 참여를 가능케 하였다는 데 의의가 있다. 특히 본 연구는 우리나라의 「근로자참여 및 협력증진에 관한 법률」상 협의 사항의 법적 강제력의 부족 등 인공지능의 직장 내 도입 및 활용에 있어 한정적으로 적용될 수밖에 없다는 점을 고려할 때, 독일의 종업원평의회법의 개정 사례가 향후 국내 관련 법제 마련에 중요한 시사점을 제공할 것으로 분석한다.", "en": "This paper analyzes the introduction and use of artificial intelligence under the German Works Councils Act. The 2021 Final Report of the German Commission of Inquiry on AI acknowledged the limitations of the existing Act and proposed its modernization. The amended Act strengthened works councils' powers including expanded expert consultation authority, clarified information obligations, and enhanced co-determination rights on AI-based personnel selection guidelines." }, "linkLabel": "KCI" },
+    { "type": "article", "year": 2023, "status": "published", "title": { "ko": "「채용절차에 있어서 인공지능의 차별 문제 — 미국과 한국의 비교를 중심으로」", "en": "Discrimination by Artificial Intelligence in the Hiring Process: A Comparison between the United States and Korea" }, "venue": { "ko": "노동법연구 제55호", "en": "Seoul National University Labour Law Review, No. 55" }, "date": { "ko": "2023. 9.", "en": "2023, in Korean" }, "url": "https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002999976", "abstract": { "ko": "인간의 편견에 대한 불신과 이를 극복할 대안으로 급부상한 인공지능의 빠른 발전에 더하여 전 세계적인 코로나19의 확산은 인공지능의 노동 세계의 침투를 더욱 가속화하였다. 그러나 아마존의 인공지능 채용툴의 여성 차별적 사례 등을 통해 인공지능에 의한 판단이 오히려 차별을 확산시킬 우려가 확대되었다. 단순한 관련 법의 제정을 넘어서 인공지능 채용으로 인해 발생할 수 있는 차별의 심도 깊은 연구 및 이를 어떠한 방식으로 규제할 수 있는지에 대한 연구의 필요성을 제안한다.", "en": "In addition to the rapid development of AI as an alternative to overcome human prejudice, the spread of COVID-19 has further accelerated the penetration of AI into the labor world. However, cases such as Amazon's discriminatory AI recruitment tool have raised growing concerns that AI judgments may spread discrimination. This paper proposes the need for in-depth study of discrimination arising from AI employment and research on how to regulate it." }, "linkLabel": "KCI" },
+    { "type": "article", "year": 2022, "status": "published", "title": { "ko": "「인공지능에 의한 자동화된 의사결정의 위험성 — 장애인 채용을 중심으로」", "en": "Risks of Automated Decision-Making by Artificial Intelligence: Focusing on the Employment of Persons with Disabilities" }, "venue": { "ko": "Law & Technology 제18권 제1호", "en": "Law & Technology, Vol. 18, No. 1" }, "date": { "ko": "2022. 1.", "en": "2022, in Korean" }, "url": "", "abstract": null, "linkLabel": "" },
+    { "type": "report", "year": 2026, "status": "forthcoming", "title": { "ko": "「AI 복지돌봄 혁신 로드맵 수립 기초연구」", "en": "A Preliminary Study on an Innovation Roadmap for AI-Based Welfare and Care Services" }, "venue": { "ko": "한국보건사회연구원", "en": "Korea Institute for Health and Social Affairs" }, "date": { "ko": "발간 예정, 5인 공저", "en": "forthcoming, co-authored (5 authors), in Korean" }, "url": "", "abstract": null, "linkLabel": "" },
+    { "type": "report", "year": 2025, "status": "published", "title": { "ko": "「인공지능과 노사관계의 변화와 쟁점」", "en": "Artificial Intelligence and Industrial Relations: Emerging Changes and Key Issues" }, "venue": { "ko": "한국노동연구원", "en": "Korea Labor Institute" }, "date": { "ko": "2025. 12., 4인 공저", "en": "2025, co-authored (4 authors), in Korean" }, "url": "https://www.kli.re.kr/kli/newestPblctView.es?pblct_sn=10269&mid=a10101000000", "abstract": null, "linkLabel": "KLI" },
+    { "type": "report", "year": 2025, "status": "published", "title": { "ko": "「산업별·직무별 AI 전환사례 및 부작용 심층조사」", "en": "In-depth Study on Cases and Side Effects of AI Transition by Industry and Occupation" }, "venue": { "ko": "고용노동부", "en": "Ministry of Employment and Labor" }, "date": { "ko": "2025. 12., 2인 공저", "en": "2025, co-authored (2 authors), in Korean" }, "url": "", "abstract": null, "linkLabel": "" },
+    { "type": "caseNote", "year": 2026, "status": "published", "title": { "ko": "「위임계약 형식으로 근무하는 생활가전 방문점검·판매 인력의 근로기준법상 근로자성 — 부산지방법원 2026. 1. 29. 선고 2024가합44231 판결」", "en": "Employee Status under the Labor Standards Act of Home-Appliance Inspection and Sales Workers Engaged under Mandate Contracts: Busan District Court, Judgment of 29 January 2026, 2024GaHap44231" }, "venue": { "ko": "노동판례리뷰, 한국노동연구원", "en": "Labour Case Review, Korea Labor Institute" }, "date": { "ko": "2026. 4.", "en": "2026, in Korean" }, "url": "https://www.kli.re.kr/kli/prcdntView.es?&prcdnt_no=138104&mid=a10202000000", "abstract": null, "linkLabel": "KLI" },
+    { "type": "contribution", "year": 2026, "status": "published", "title": { "ko": "「ILO의 플랫폼 경제에서의 양질의 노동협약 및 주요 문서를 통해 살펴본 인공지능과 노동」", "en": "Artificial Intelligence and Labour in Light of the ILO's Decent Work in the Platform Economy Convention and Key Documents" }, "venue": { "ko": "한국ILO협회 「국제노동」 가을호 제268호", "en": "The ILO Association of Korea, The International Labour, Autumn Issue, No. 268" }, "date": { "ko": "2026. 9.", "en": "September 2026, in Korean" }, "url": "https://ilokorea.org/html/journal_1.html?pageNm=article&journal=1&code=492551&issue=37570&Page=2&year=2026&searchType=&searchValue=", "abstract": null, "linkLabel": "원문" },
+    { "type": "contribution", "year": 2026, "status": "published", "title": { "ko": "「인공지능기본법의 현안과 쟁점, 그리고 복지」", "en": "Current Issues and Debates of the AI Framework Act, and Welfare" }, "venue": { "ko": "경기복지재단 복지이슈 제2026-13호", "en": "Gyeonggi Welfare Foundation, Bokji Issue (Welfare Issue), No. 2026-13" }, "date": { "ko": "2026. 7.", "en": "July 2026, in Korean" }, "url": "https://ggwf.gg.go.kr/archives/72529", "abstract": null, "linkLabel": "원문" },
+    { "type": "dissertation", "year": 2024, "status": "published", "title": { "ko": "「인공지능 시대의 노동과 법적 규율 — 알고리즘 관리의 투명성과 참여성을 중심으로」", "en": "Labour and Legal Regulation in the Era of Artificial Intelligence: Focusing on Transparency and Participation in Algorithmic Management" }, "venue": { "ko": "서울대학교 법학박사 학위논문", "en": "Ph.D. Dissertation, Seoul National University Graduate School of Law" }, "date": { "ko": "2024", "en": "2024, in Korean" }, "url": "https://dcollection.snu.ac.kr/srch/srchDetail/000000185116", "abstract": null, "linkLabel": "S-SPACE" }
+  ],
+  "cvFiles": { "ko": "CV_김예진_국문_online_ver.pdf", "en": "CV_Yejin_Kim_English_online_ver.pdf" }
+};
+
+let lang = "ko";
+let filter = "all";
+const $ = (s) => document.querySelector(s);
+const t = (o) => (o && typeof o === "object" && ("ko" in o) ? o[lang] : o);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const L = (k) => t(D.labels[k]);
+
+const NAV = [
+  ["research", "researchAreas"],
+  ["publications", "publications"],
+  ["cv", "work"],
+  ["contact", "contact"]
+];
+
+const PUB_FILTERS = [
+  ["all", "all"], ["article", "articles"], ["report", "reports"], ["caseNote", "caseNotes"], ["contribution", "contributions"]
+];
+
+D.labels.constellation = { ko: "연구 지도", en: "Research Map" };
+
+const STARS = [
+  {id:"hire",       ko:"채용",            en:"Hiring",                        x:120,  y:344, pub:6},
+  {id:"surv",       ko:"모니터링·감시",    en:"Monitoring & Surveillance",     x:250,  y:300, pub:0},
+  {id:"osh",        ko:"산업안전보건",      en:"Occupational Safety & Health",  x:372,  y:380, pub:2},
+  {id:"eval",       ko:"평가",            en:"Evaluation",                    x:486,  y:322, pub:null},
+  {id:"am",         ko:"알고리즘 관리",     en:"Algorithmic Management",        x:602,  y:362, pub:4, hub:true},
+  {id:"collective", ko:"단체교섭·참여",     en:"Collective Voice",              x:710,  y:296, pub:5},
+  {id:"korea",      ko:"국내 노사관계",     en:"Korea: Industrial Relations",   x:782,  y:224, pub:null},
+  {id:"tacit",      ko:"암묵지·노동데이터",  en:"Tacit Knowledge & Labour Data", x:812,  y:372, pub:null},
+  {id:"dismiss",    ko:"해고",            en:"Dismissal",                     x:916,  y:330, pub:null},
+  {id:"safeguard",  ko:"고용안정 제도",     en:"Employment Safeguards",         x:1002, y:388, pub:null},
+  {id:"reskill",    ko:"재취업·전직 교육",   en:"Reskilling & Transition",       x:1094, y:322, pub:null},
+  {id:"ubi",        ko:"기본소득",         en:"Basic Income",                  x:1168, y:268, pub:null},
+  {id:"dis1",       ko:"인공지능 접근성",    en:"AI Accessibility",              x:298,  y:170, pub:3, cluster:"dis"},
+  {id:"dis2",       ko:"자동화 의사결정",    en:"Automated Decisions",           x:430,  y:158, pub:7, cluster:"dis"},
+  {id:"score",      ko:"사회적 평점",       en:"Social Scoring",                x:505,  y:235, pub:1, cluster:"score"},
+  {id:"welfare",    ko:"인공지능과 복지",     en:"AI & Social Welfare",           x:175,  y:150, pub:13, cluster:"dis"},
+  {id:"care",       ko:"AI 복지돌봄",        en:"AI Welfare & Care",             x:150,  y:228, pub:8,  cluster:"dis"},
+  {id:"platform",   ko:"플랫폼 노동과 인공지능", en:"Platform Work & AI",          x:648,  y:446, pub:12}
+];
+const MAIN = ["hire","surv","osh","eval","am","collective","tacit","dismiss","safeguard","reskill","ubi"];
+const starById = (id) => STARS.find(x => x.id === id);
+
+function goToPub(idx){
+  filter = "all";
+  document.querySelectorAll("[data-filter]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.filter === "all")));
+  renderLedger();
+  const el = document.querySelector('#publications .pub[data-key="' + idx + '"]');
+  if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+}
+
+function renderConstellation(){
+  const W = 1220, H = 510;
+  const mainPts = MAIN.map(id => { const s = starById(id); return s.x + "," + s.y; }).join(" ");
+  let _seed = 7; const _rnd = () => { _seed = (_seed * 1103515245 + 12345) & 0x7fffffff; return _seed / 0x7fffffff; };
+  let dots = "";
+  for (let i = 0; i < 56; i++){
+    const x = Math.round(16 + _rnd() * (W - 32));
+    const y = Math.round(95 + _rnd() * (H - 150));
+    const r = (_rnd() < 0.78) ? 1 : 1.7;
+    const op = (0.1 + _rnd() * 0.3).toFixed(2);
+    dots += '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#aab9cf" opacity="'+op+'"/>';
+  }
+  const EDGES = [["dis1","dis2"],["dis2","hire"],["collective","korea"],["welfare","dis1"],["welfare","care"],["platform","am"],["eval","score"]];
+  let lines = '<polyline points="'+mainPts+'" fill="none" stroke="#7ea7d4" stroke-width="1.2" opacity="0.32"/>';
+  EDGES.forEach(function(e){ var p=starById(e[0]), q=starById(e[1]); if(p&&q){ lines += '<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" stroke="#7ea7d4" stroke-width="1" opacity="0.26"/>'; } });
+  const starsSvg = STARS.map((s,i) => {
+    const lab = esc(t({ ko: s.ko, en: s.en }));
+    const pub = s.pub != null;
+    const r = s.hub ? 7 : (pub ? 5 : 3.6);
+    const labY = s.cluster ? s.y - 16 : s.y + 27;
+    const dur = 8 + (i % 5); const del = ((i * 0.7) % 5).toFixed(1); const anim = ' style="animation:'+((i%2)?"drift1":"drift2")+' '+dur+'s ease-in-out infinite;animation-delay:'+del+'s"';
+    if (pub) {
+      const glow = '<circle class="star-glow" cx="'+s.x+'" cy="'+s.y+'" r="'+(s.hub?19:13)+'" fill="url(#starGlow)" style="animation-delay:'+(i*0.37).toFixed(2)+'s"/>';
+      const core = '<circle class="star-core'+(s.hub?' hub':'')+'" cx="'+s.x+'" cy="'+s.y+'" r="'+r+'" fill="#dce8f6"/>';
+      return '<g class="star pub"'+anim+' tabindex="0" role="button" aria-label="'+lab+'" onclick="goToPub('+s.pub+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();goToPub('+s.pub+')}">'+glow+core+'<text x="'+s.x+'" y="'+labY+'" class="star-label pub">'+lab+'</text></g>';
+    }
+    const core = '<circle cx="'+s.x+'" cy="'+s.y+'" r="'+r+'" fill="none" stroke="#6b7a8c" stroke-width="1.3" opacity="0.7"/>';
+    return '<g class="star future"'+anim+'>'+core+'<text x="'+s.x+'" y="'+labY+'" class="star-label future">'+lab+'</text></g>';
+  }).join("");
+  const defs = '<defs><radialGradient id="starGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#bcd6f2" stop-opacity="0.85"/><stop offset="100%" stop-color="#bcd6f2" stop-opacity="0"/></radialGradient><linearGradient id="shootGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffffff" stop-opacity="0"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0.95"/></linearGradient></defs>';
+  const shooting = '';
+  document.querySelector("#constellation-canvas").innerHTML =
+    '<svg viewBox="0 80 '+W+' '+(H-80)+'" class="const-svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+(lang==="ko"?"연구 지도":"Research map")+'">'+defs+'<g>'+dots+'</g>'+lines+starsSvg+shooting+'</svg>';
+  document.querySelector("#constellation-legend").innerHTML = lang === "ko"
+    ? '<span><i style="background:#dce8f6"></i>발표된 연구</span><span><i style="background:transparent;border:1.3px solid #6b7a8c"></i>연구 중</span>'
+    : '<span><i style="background:#dce8f6"></i>Published</span><span><i style="background:transparent;border:1.3px solid #6b7a8c"></i>In progress</span>';
+}
+
+function render(){
+  document.documentElement.lang = lang;
+  document.title = lang === "ko" ? "김예진 | Yejin Kim" : "Yejin Kim | 김예진";
+
+  $("#langSwitch").textContent = lang === "ko" ? "ENG" : "KOR";
+  $("#langSwitch").setAttribute("aria-label", lang === "ko" ? "View in English" : "한국어로 보기");
+
+  $("#brand").textContent = t(D.displayName);
+
+  $("#nav").innerHTML = NAV.map(([id, key]) =>
+    `<li><a href="#${id}">${esc(L(key))}</a></li>`).join("");
+
+  $("#heroName").innerHTML = lang === "ko"
+    ? esc(t(D.displayName)) + ' <span class="hanja">' + esc(D.header.hanja) + '</span>'
+    : esc(t(D.displayName));
+  $("#heroRole").textContent = t(D.header.title);
+
+  $("#heroLinks").innerHTML = [
+    { label: lang === "ko" ? "국문 이력서 내려받기" : "Download CV (Korean)", href: D.cvFiles.ko, primary: lang === "ko" },
+    { label: lang === "ko" ? "영문 이력서 내려받기" : "Download CV (English)", href: D.cvFiles.en, primary: lang !== "ko" },
+    { label: lang === "ko" ? "이메일 보내기" : "Email", href: "mailto:" + D.header.emailPrimary }
+  ].map(l => `<a class="btn${l.primary ? " btn--primary" : ""}" href="${esc(encodeURI(l.href))}" ${l.href.endsWith(".pdf") ? "download target=\"_blank\" rel=\"noopener\"" : ""}>${esc(l.label)}</a>`).join("");
+
+  $("#h-research").textContent = L("researchAreas");
+  $("#researchAreas").textContent = t(D.researchAreas);
+
+  renderConstellation();
+
+  $("#h-publications").textContent = L("publications");
+  $("#filters").innerHTML = PUB_FILTERS.map(([key, label]) =>
+    `<button class="chip" type="button" data-filter="${key}" aria-pressed="${key === filter}">${esc(L(label))}</button>`).join("");
+  renderLedger();
+
+  $("#h-cv").textContent = lang === "ko" ? "이력" : "Curriculum Vitae";
+  renderCv();
+
+  $("#h-contact").textContent = L("contact");
+  $("#contactGrid").innerHTML = [
+    { label: lang === "ko" ? "이메일" : "Email", value: D.header.email.replace(/ \/ /g, "<br>") },
+    { label: lang === "ko" ? "연구실" : "Office", value: t(D.header.address) },
+    { label: L("languages"), value: t(D.languages) }
+  ].map(c => `<div class="contact-item"><span class="eyebrow">${esc(c.label)}</span><span>${c.value}</span></div>`).join("");
+
+  $("#footerName").textContent = (lang === "ko" ? "© 2026 김예진" : "© 2026 Yejin Kim");
+  $("#footerUpdated").textContent = L("updated") + " " + t(D.updated);
+}
+
+/** 「」를 벗기고 본제목과 부제로 나눕니다. 부제 구분자는 국문 —, 영문 : */
+function splitTitle(raw){
+  let str = String(raw == null ? "" : raw).replace(/^[「『]/, "").replace(/[」』]$/, "").trim();
+  const m = str.match(/\s[—―]\s|:\s/);
+  if (!m) return { main: str, sub: "", dash: false };
+  const dash = /[—―]/.test(m[0]);
+  const main = str.slice(0, m.index).trim();
+  const sub = str.slice(m.index + m[0].length).replace(/[—―]\s*$/, "").trim();
+  return { main: dash ? main : main + ":", sub, dash };
+}
+
+function renderLedger(){
+  const list = D.publications.map((p,_i) => ({ ...p, _idx:_i })).filter(p => filter === "all" || p.type === filter);
+  const years = [...new Set(list.map(p => p.year))].sort((a,b) => b - a);
+  $("#ledger").innerHTML = years.map(y => `
+    <section class="pub-year-block">
+      <div class="pub-year">${y}</div>
+      <ul class="pub-list">
+        ${list.filter(p => p.year === y).map(p => {
+          const s = splitTitle(t(p.title));
+          const titleHtml = `<span class="t-main">${esc(s.main)}</span>` +
+            (s.sub ? `<span class="t-sub">${s.dash ? "— " : ""}${esc(s.sub)}</span>` : "");
+          const titleInner = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="pub-title-link" onclick="event.stopPropagation()">${titleHtml}</a>` : titleHtml;
+          const badge = p.url
+            ? `<a class="pub-link" href="${esc(p.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(p.linkLabel)}</a>`
+            : (p.status === "forthcoming" ? `<span class="status">${esc(L("status_forthcoming"))}</span>` : "");
+          return `<li class="pub" data-key="${p._idx}">
+            <div class="pub-toggle" onclick="this.closest('.pub').classList.toggle('open')">
+              <div class="pub-head"><h3 class="pub-title">${titleInner}</h3>${badge}</div>
+              <p class="pub-meta">${esc(t(p.venue))} · ${esc(t(p.date))}${p.abstract ? ` <span class="pub-expand">${lang === "ko" ? "초록" : "abstract"} <span class="arrow">▾</span></span>` : ""}</p>
+            </div>
+            ${p.abstract ? `<div class="pub-abstract"><div class="pub-abstract-text">${esc(t(p.abstract))}</div></div>` : ""}
+          </li>`;
+        }).join("")}
+      </ul>
+    </section>`).join("");
+}
+
+function renderCv(){
+  const rows = (items) => items.map(e => `
+    <div class="entry">
+      <div class="entry-when">${esc(e.when)}</div>
+      <div class="entry-row-main"><span class="entry-what">${esc(e.what)}</span>${e.where ? `<span class="entry-where"> / ${esc(e.where)}</span>` : ""}${e.note ? `<div class="entry-note">${esc(e.note)}</div>` : ""}</div>
+    </div>`).join("");
+
+  const flatten = (groups) => groups.flatMap(g =>
+    g.roles.map(r => ({ when: t(r.period), what: t(r.title), where: t(g.org) })));
+
+  const blocks = [
+    { label: L("work"), items: flatten(D.work) },
+    { label: L("teaching"), items: flatten(D.teaching) },
+    { label: L("presentations"), items: D.presentations.map(p => ({ when: t(p.date), what: t(p.title), where: t(p.venue) })) },
+    { label: L("education"), items: D.education.map(e => ({
+        when: t(e.period), what: t(e.degree), where: t(e.org), note: e.note ? t(e.note) : null })) },
+    { label: L("admission"), items: D.admission.map(a => ({ when: t(a.period), what: t(a.title) })) },
+    { label: L("memberships"), items: D.memberships.map(m => ({ when: t(m.period), what: t(m.title) })) }
+  ];
+
+  $("#cvBlocks").innerHTML = blocks
+    .filter(b => b.items.length)
+    .map(b => `<div class="cv-block"><span class="eyebrow">${esc(b.label)}</span>${rows(b.items)}</div>`)
+    .join("");
+}
+
+$("#langSwitch").addEventListener("click", () => { lang = lang === "ko" ? "en" : "ko"; render(); });
+$("#filters").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-filter]");
+  if (!btn) return;
+  filter = btn.dataset.filter;
+  document.querySelectorAll("[data-filter]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.filter === filter)));
+  renderLedger();
+});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(en => { if (!en.isIntersecting) return;
+    document.querySelectorAll(".site-nav a").forEach(a =>
+      a.setAttribute("aria-current", String(a.getAttribute("href") === "#" + en.target.id))); });
+}, { rootMargin: "-20% 0px -70% 0px" });
+
+function renderSky(){
+  const sky = document.querySelector(".sky");
+  if(!sky) return;
+  const R = () => Math.random();
+  let html = "";
+  for(let i=0;i<16;i++){
+    const top=(2+R()*96).toFixed(2), left=(1+R()*98).toFixed(2);
+    const sz=(6+R()*8).toFixed(1);
+    const dur=(2.6+R()*4).toFixed(1), del=(-R()*6).toFixed(1);
+    html+='<span class="spark tw" style="top:'+top+'%;left:'+left+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+dur+'s;animation-delay:'+del+'s"></span>';
+  }
+  for(let i=0;i<3;i++){
+    const left=(8+R()*84).toFixed(2);
+    const sz=(7+R()*5).toFixed(1);
+    const twd=(3+R()*3).toFixed(1), drd=(28+R()*22).toFixed(1), del=(-R()*44).toFixed(1);
+    html+='<span class="spark fall" style="left:'+left+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+twd+'s,'+drd+'s;animation-delay:'+del+'s,'+del+'s"></span>';
+  }
+  {
+    const left=(20+R()*60).toFixed(2), drd=(50+R()*18).toFixed(1), del=(-R()*44).toFixed(1);
+    html+='<span class="spark rise" style="left:'+left+'%;width:8px;height:8px;animation-duration:4s,'+drd+'s;animation-delay:'+del+'s,'+del+'s"></span>';
+  }
+  const spots = [[10,12],[72,9],[33,32],[88,26],[18,62],[60,50]];
+  for(let i=0;i<spots.length;i++){
+    const left = Math.max(2, Math.min(96, spots[i][0] + (R()*8-4)));
+    const top  = Math.max(2, Math.min(90, spots[i][1] + (R()*8-4)));
+    const dir = left < 50 ? 1 : -1;
+    const ang = 20 + R()*48;
+    const len = 240 + R()*210;
+    const rad = ang*Math.PI/180;
+    const dx = (dir*len*Math.cos(rad)).toFixed(0);
+    const dy = (len*Math.sin(rad)).toFixed(0);
+    const vang = (dir>0 ? ang : 180-ang).toFixed(0);
+    const dur = (6.5 + R()*5).toFixed(1), del = (R()*9).toFixed(1);
+    html+='<span class="shootp" style="top:'+top.toFixed(1)+'%;left:'+left.toFixed(1)+'%;--dx:'+dx+'px;--dy:'+dy+'px;--ang:'+vang+'deg;animation-duration:'+dur+'s;animation-delay:'+del+'s"></span>';
+  }
+  sky.innerHTML = html;
+}
+
+renderSky();
+render();
+document.querySelectorAll("main section[id]").forEach(s => io.observe(s));
+</script>
+</body>
+</html>
